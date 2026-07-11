@@ -6,7 +6,7 @@
 
 🏆 **1st Place Winner — Hackathon Poster Designing Event**
 
-[![Live Prototype](https://img.shields.io/badge/🚀_Live_Prototype-sheshield--ai-8b5cf6?style=for-the-badge)](https://roomharmony-ai-justifier.web.app) <!-- We will advise user to deploy this as well -->
+[![Live Prototype](https://img.shields.io/badge/🚀_Live_Prototype-sheshield--ai-8b5cf6?style=for-the-badge)](https://Bhanu-teja-VCE.github.io/sheshield-ai/) <!-- We will advise user to deploy this as well -->
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -17,7 +17,7 @@
 
 *“Safety is not a privilege, it’s a right.”*
 
-[Live Interactive Mockup](https://roomharmony-ai-justifier.web.app) · [Original Designs](#-hackathon-posters)
+[Live Interactive Mockup](https://Bhanu-teja-VCE.github.io/sheshield-ai/) · [Original Designs](#-hackathon-posters)
 
 </div>
 
