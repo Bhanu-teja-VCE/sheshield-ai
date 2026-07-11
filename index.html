@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SheShield AI — AI-Powered Women Safety Ecosystem</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            purple: {
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              950: '#0c0714',
+            },
+            crimson: '#FF003C',
+            emerald: '#10B981'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06040a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f1430;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8b5cf6;
+    }
+    .glass {
+      background: rgba(15, 10, 25, 0.45);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .neon-border {
+      position: relative;
+    }
+    .neon-border::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(90deg, #8b5cf6, #FF003C, #8b5cf6);
+      border-radius: inherit;
+      z-index: -1;
+      opacity: 0.15;
+      transition: opacity 0.3s;
+    }
+    .neon-border:hover::after {
+      opacity: 0.4;
+    }
+    .glow-pulse {
+      box-shadow: 0 0 15px rgba(255, 0, 60, 0.2);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px rgba(255, 0, 60, 0.25);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 30px rgba(255, 0, 60, 0.55);
+      }
+    }
+  </style>
+</head>
+<body class="bg-purple-950 text-slate-100 font-sans min-h-screen overflow-x-hidden relative">
+
+  <!-- Ambient Light Effects -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute top-[10%] left-[5%] w-[450px] h-[450px] bg-purple-600/10 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-[20%] right-[10%] w-[500px] h-[500px] bg-crimson/5 rounded-full blur-[140px]"></div>
+    <div class="absolute top-[40%] right-[30%] w-[350px] h-[350px] bg-purple-500/10 rounded-full blur-[100px]"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 glass border-b border-white/5 py-4 px-6 md:px-12 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-crimson flex items-center justify-center shadow-lg shadow-purple-600/30">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 text-white">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+          SHE SHIELD <span class="bg-gradient-to-r from-purple-500 to-crimson bg-clip-text text-transparent font-black">AI</span>
+        </h1>
+        <p class="text-[9px] font-mono tracking-wider text-purple-400 uppercase">Empowering Her. Protecting All.</p>
+      </div>
+    </div>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+      <a href="#about" class="hover:text-purple-400 transition-colors">Concept</a>
+      <a href="#problem" class="hover:text-purple-400 transition-colors">Problem</a>
+      <a href="#solution" class="hover:text-purple-400 transition-colors">Features</a>
+      <a href="#simulator" class="hover:text-purple-400 transition-colors">Interactive Demo</a>
+      <a href="#sdgs" class="hover:text-purple-400 transition-colors">SDGs</a>
+    </nav>
+    <a href="#simulator" class="bg-gradient-to-r from-purple-600 to-crimson hover:opacity-90 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-lg shadow-purple-600/20">
+      Launch Simulator
+    </a>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="about" class="relative z-10 px-6 pt-16 pb-20 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7 space-y-6">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-semibold text-purple-400">
+        🏆 Hackathon Poster Event Winner
+      </span>
+      <h2 class="text-4xl md:text-6xl font-black tracking-tight text-white leading-tight">
+        Next-Generation <br>
+        <span class="bg-gradient-to-r from-purple-400 via-pink-500 to-crimson bg-clip-text text-transparent">AI Safety Ecosystem</span><br>
+        for Women.
+      </h2>
+      <p class="text-slate-400 text-lg leading-relaxed max-w-xl">
+        SheShield AI combines artificial intelligence, natural language processing, smartwatch hardware, and secure mesh protocols to deliver proactive, real-time threat intelligence and automated rescue dispatch.
+      </p>
+      <div class="flex flex-wrap gap-4 pt-4">
+        <a href="#simulator" class="bg-gradient-to-r from-purple-600 to-crimson hover:opacity-90 text-white font-semibold px-6 py-3.5 rounded-2xl transition-all shadow-lg shadow-purple-600/35 flex items-center gap-2">
+          Interactive Prototype Console
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+        <a href="#posters" class="glass hover:bg-white/5 border border-white/10 text-white font-semibold px-6 py-3.5 rounded-2xl transition-all flex items-center gap-2">
+          View Winning Posters
+        </a>
+      </div>
+    </div>
+    <div class="lg:col-span-5 relative flex justify-center">
+      <div class="w-72 h-[560px] rounded-[40px] bg-black border-4 border-slate-800 p-3 shadow-2xl relative">
+        <!-- Speaker / Camera notch -->
+        <div class="absolute top-0 inset-x-0 h-6 flex justify-center">
+          <div class="w-32 h-4 bg-slate-900 rounded-b-2xl"></div>
+        </div>
+        <!-- Inner Mock Screen -->
+        <div class="w-full h-full bg-[#06040a] rounded-[32px] overflow-hidden flex flex-col p-4 pt-8 justify-between relative border border-white/5">
+          <!-- Signal bar, battery -->
+          <div class="flex justify-between items-center text-[10px] text-purple-400/80 font-mono">
+            <span>SheShield Net v4.0</span>
+            <div class="flex gap-1">
+              <span>5G</span>
+              <span>🔋 98%</span>
+            </div>
+          </div>
+          <!-- App Shield/State -->
+          <div class="flex-1 flex flex-col items-center justify-center py-6">
+            <div class="relative w-40 h-40 rounded-full flex items-center justify-center mb-6">
+              <div class="absolute inset-0 rounded-full bg-purple-600/10 border border-purple-500/20 animate-ping"></div>
+              <div class="absolute inset-2 rounded-full bg-purple-500/20 border border-purple-500/30"></div>
+              <button onclick="triggerMockSOS()" class="relative z-10 w-28 h-28 rounded-full bg-gradient-to-tr from-purple-600 to-crimson flex flex-col items-center justify-center text-white border-2 border-white/20 shadow-xl shadow-crimson/35 transition-transform hover:scale-105 active:scale-95">
+                <span class="text-xs font-mono uppercase tracking-widest text-purple-200">System</span>
+                <span class="text-xl font-black tracking-wider">SECURE</span>
+              </button>
+            </div>
+            <p id="phone-status" class="text-xs text-purple-300 text-center font-medium">Auto-detection Mode: Active</p>
+          </div>
+          <!-- Menu Bar -->
+          <div class="grid grid-cols-4 gap-2 border-t border-white/5 pt-3 text-[9px] font-bold text-center text-slate-400">
+            <div class="text-purple-400">
+              <span class="block text-lg">🛡️</span>
+              <span>Shield</span>
+            </div>
+            <div>
+              <span class="block text-lg">🗺️</span>
+              <span>Map</span>
+            </div>
+            <div>
+              <span class="block text-lg">🎧</span>
+              <span>Voice</span>
+            </div>
+            <div>
+              <span class="block text-lg">⚙️</span>
+              <span>Settings</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Statement -->
+  <section id="problem" class="relative z-10 py-20 px-6 md:px-12 max-w-7xl mx-auto border-t border-white/5">
+    <div class="text-center max-w-xl mx-auto mb-16">
+      <span class="text-xs font-bold uppercase tracking-wider text-crimson">01 / Critical Challenge</span>
+      <h3 class="text-3xl md:text-4xl font-extrabold text-white mt-2">The Safety Gap</h3>
+      <p class="text-slate-400 mt-3">Why traditional alert and security models fail to provide immediate protection.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass p-6 rounded-2xl border border-white/5">
+        <div class="w-10 h-10 rounded-xl bg-crimson/10 border border-crimson/20 flex items-center justify-center mb-4">
+          <span class="text-crimson font-bold">🚨</span>
+        </div>
+        <h4 class="text-white font-bold text-lg mb-2">Rising Threats</h4>
+        <p class="text-slate-400 text-sm">Escalating rates of harassment and violence demanding immediate, active community safety measures.</p>
+      </div>
+      <div class="glass p-6 rounded-2xl border border-white/5">
+        <div class="w-10 h-10 rounded-xl bg-crimson/10 border border-crimson/20 flex items-center justify-center mb-4">
+          <span class="text-crimson font-bold">⏱️</span>
+        </div>
+        <h4 class="text-white font-bold text-lg mb-2">Response Latency</h4>
+        <p class="text-slate-400 text-sm">Delayed intervention caused by a complete lack of autonomous danger-detection systems.</p>
+      </div>
+      <div class="glass p-6 rounded-2xl border border-white/5">
+        <div class="w-10 h-10 rounded-xl bg-crimson/10 border border-crimson/20 flex items-center justify-center mb-4">
+          <span class="text-crimson font-bold">📵</span>
+        </div>
+        <h4 class="text-white font-bold text-lg mb-2">Emergency Lockouts</h4>
+        <p class="text-slate-400 text-sm">In critical situations, users are often physically blocked or unable to reach/unlock their devices.</p>
+      </div>
+      <div class="glass p-6 rounded-2xl border border-white/5">
+        <div class="w-10 h-10 rounded-xl bg-crimson/10 border border-crimson/20 flex items-center justify-center mb-4">
+          <span class="text-crimson font-bold">🔍</span>
+        </div>
+        <h4 class="text-white font-bold text-lg mb-2">Lack of Prevention</h4>
+        <p class="text-slate-400 text-sm">Existing tools only react after an incident occurs. There are no proactive hazard avoidance models.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Users -->
+  <section class="relative z-10 py-16 px-6 md:px-12 max-w-7xl mx-auto border-t border-white/5 bg-gradient-to-b from-purple-950/20 to-purple-950/40">
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-purple-400">02 / Ecosystem Members</span>
+      <h3 class="text-3xl font-extrabold text-white mt-2">Who We Protect & Connect</h3>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <div class="glass p-4 rounded-xl text-center border border-white/5">
+        <span class="block text-2xl mb-2">👩‍🎓</span>
+        <h4 class="text-white font-semibold text-sm">Women</h4>
+        <p class="text-[11px] text-slate-400 mt-1">Primary protected users</p>
+      </div>
+      <div class="glass p-4 rounded-xl text-center border border-white/5">
+        <span class="block text-2xl mb-2">👨‍👩‍👧</span>
+        <h4 class="text-white font-semibold text-sm">Family & Friends</h4>
+        <p class="text-[11px] text-slate-400 mt-1">First-line contact circle</p>
+      </div>
+      <div class="glass p-4 rounded-xl text-center border border-white/5">
+        <span class="block text-2xl mb-2">👮</span>
+        <h4 class="text-white font-semibold text-sm">Law Enforcement</h4>
+        <p class="text-[11px] text-slate-400 mt-1">Emergency action dispatch</p>
+      </div>
+      <div class="glass p-4 rounded-xl text-center border border-white/5">
+        <span class="block text-2xl mb-2">🏫</span>
+        <h4 class="text-white font-semibold text-sm">Schools/Campuses</h4>
+        <p class="text-[11px] text-slate-400 mt-1">Safe zone infrastructure</p>
+      </div>
+      <div class="glass p-4 rounded-xl text-center border border-white/5">
+        <span class="block text-2xl mb-2">🏥</span>
+        <h4 class="text-white font-semibold text-sm">Medical Help</h4>
+        <p class="text-[11px] text-slate-400 mt-1">Rapid physical rescue</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Simulator Console -->
+  <section id="simulator" class="relative z-10 py-20 px-6 md:px-12 max-w-7xl mx-auto border-t border-white/5">
+    <div class="text-center max-w-xl mx-auto mb-16">
+      <span class="text-xs font-bold uppercase tracking-wider text-purple-400">03 / Try the Tech</span>
+      <h3 class="text-3xl md:text-4xl font-extrabold text-white mt-2">Active Simulator Console</h3>
+      <p class="text-slate-400 mt-3">Experience our real-time danger response and AI route navigation engine.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Left: Input Control Room -->
+      <div class="lg:col-span-7 glass rounded-3xl p-6 md:p-8 border border-white/5 flex flex-col justify-between">
+        <div class="space-y-6">
+          <div class="flex items-center justify-between border-b border-white/5 pb-4">
+            <h4 class="font-bold text-white text-lg flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-500 animate-ping"></span>
+              Console Controls
+            </h4>
+            <span class="font-mono text-xs text-slate-400">SheShield_Core_OS</span>
+          </div>
+
+          <!-- Voice Trigger Simulation -->
+          <div class="space-y-3">
+            <label class="block text-sm font-semibold text-slate-300">Test AI Voice Stress Detection</label>
+            <p class="text-xs text-slate-500">Type emergency trigger words (e.g., "help", "danger", "stop it", "police") to simulate microphone detection.</p>
+            <div class="flex gap-2">
+              <input id="voice-input" type="text" placeholder="Type what you might say..." class="flex-1 bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-purple-500 font-mono">
+              <button onclick="analyzeVoiceStress()" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold px-4 rounded-xl transition-colors">Analyze</button>
+            </div>
+            <!-- Analyzer Results -->
+            <div id="voice-output" class="hidden p-3.5 rounded-xl border font-mono text-xs"></div>
+          </div>
+
+          <!-- Safe Route Navigator Simulation -->
+          <div class="space-y-3 pt-4">
+            <label class="block text-sm font-semibold text-slate-300">Route Hazard Predictor</label>
+            <p class="text-xs text-slate-500 font-sans">Simulate scanning a destination path for safety hazards using AI vision and crowd-pattern analytics.</p>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="testRoute('Westside Campus Path')" class="bg-black/30 hover:bg-white/5 border border-white/5 text-slate-300 text-xs py-2 rounded-lg font-mono">Campus Path</button>
+              <button onclick="testRoute('Downtown Alleyway')" class="bg-black/30 hover:bg-white/5 border border-white/5 text-slate-300 text-xs py-2 rounded-lg font-mono">Downtown Alley</button>
+              <button onclick="testRoute('Residential Boulevard')" class="bg-black/30 hover:bg-white/5 border border-white/5 text-slate-300 text-xs py-2 rounded-lg font-mono">Boulevard Route</button>
+            </div>
+            <div id="route-output" class="hidden p-4 rounded-xl border font-mono text-xs"></div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-white/5 mt-6 flex justify-between items-center">
+          <button onclick="triggerEmergencySOS()" class="w-full bg-crimson hover:opacity-90 text-white font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-crimson/25 glow-pulse text-center">
+            ⚠️ SIMULATE SOS PANIC EVENT
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Response Console Output -->
+      <div class="lg:col-span-5 glass rounded-3xl p-6 border border-white/5 flex flex-col justify-between h-[450px]">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-white/5 pb-3">
+            <span class="text-xs font-bold text-slate-400 font-mono">LOG_MONITOR</span>
+            <button onclick="clearConsole()" class="text-[10px] text-slate-500 hover:text-purple-400 font-mono">Clear</button>
+          </div>
+          <div id="console-logs" class="space-y-2 h-[320px] overflow-y-auto font-mono text-xs text-slate-400 pr-1">
+            <div class="text-slate-500">&gt; System initialized... ready</div>
+            <div class="text-slate-500">&gt; Safe Route tracker calibrated.</div>
+            <div class="text-slate-500">&gt; Microphone pipeline listening.</div>
+          </div>
+        </div>
+        <div class="border-t border-white/5 pt-3 flex justify-between text-[10px] text-slate-500 font-mono">
+          <span>Encrypted Tunnel: ON</span>
+          <span>Ecosystem v1.02</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions & Features -->
+  <section id="solution" class="relative z-10 py-20 px-6 md:px-12 max-w-7xl mx-auto border-t border-white/5">
+    <div class="text-center max-w-xl mx-auto mb-16">
+      <span class="text-xs font-bold uppercase tracking-wider text-purple-400">04 / Our Solution</span>
+      <h3 class="text-3xl md:text-4xl font-extrabold text-white mt-2">Active Security Modules</h3>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Card 1 -->
+      <div class="glass p-6 rounded-3xl border border-white/5 flex flex-col justify-between">
+        <div class="space-y-3">
+          <span class="text-2xl">🧠</span>
+          <h4 class="text-white font-bold text-lg">AI Threat Detection</h4>
+          <p class="text-slate-400 text-sm">Constant environment scanning, analyzing ambient audio patterns and crowds to flag threats early.</p>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="glass p-6 rounded-3xl border border-white/5 flex flex-col justify-between">
+        <div class="space-y-3">
+          <span class="text-2xl">🗺️</span>
+          <h4 class="text-white font-bold text-lg">Safe Route Navigation</h4>
+          <p class="text-slate-400 text-sm">AI navigation recalculates routes dynamically, steering users clear of high-risk paths.</p>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="glass p-6 rounded-3xl border border-white/5 flex flex-col justify-between">
+        <div class="space-y-3">
+          <span class="text-2xl">⚡</span>
+          <h4 class="text-white font-bold text-lg">Instant SOS Systems</h4>
+          <p class="text-slate-400 text-sm">Broadcasting real-time location details to emergency contacts, bystanders, and local police instantly.</p>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="glass p-6 rounded-3xl border border-white/5 flex flex-col justify-between">
+        <div class="space-y-3">
+          <span class="text-2xl">🔒</span>
+          <h4 class="text-white font-bold text-lg">Evidence Backup</h4>
+          <p class="text-slate-400 text-sm">Captures audio, camera feeds, and sensors dynamically, uploading encrypted telemetry to cloud vaults.</p>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="glass p-6 rounded-3xl border border-white/5 flex flex-col justify-between">
+        <div class="space-y-3">
+          <span class="text-2xl">📞</span>
+          <h4 class="text-white font-bold text-lg">Smart Assistance</h4>
+          <p class="text-slate-400 text-sm">Triggers deceptive mock calls or audio assistants to act as visual/audible deterrents when walking alone.</p>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="glass p-6 rounded-3xl border border-white/5 flex flex-col justify-between">
+        <div class="space-y-3">
+          <span class="text-2xl">📡</span>
+          <h4 class="text-white font-bold text-lg">Mesh Networks</h4>
+          <p class="text-slate-400 text-sm">Satellite emergency overrides and peer smartwatch relays ensure SOS broadcasts escape dead-zones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technologies Used -->
+  <section class="relative z-10 py-20 px-6 md:px-12 max-w-7xl mx-auto border-t border-white/5 bg-gradient-to-b from-purple-950/20 to-purple-950/40">
+    <div class="text-center max-w-xl mx-auto mb-16">
+      <span class="text-xs font-bold uppercase tracking-wider text-purple-400">05 / The Technology Stack</span>
+      <h3 class="text-3xl font-extrabold text-white mt-2">System Integrations</h3>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="glass p-5 rounded-2xl border border-white/5 text-center">
+        <span class="block text-2xl mb-2">⚙️</span>
+        <h4 class="text-white font-bold text-sm">Machine Learning</h4>
+        <p class="text-slate-400 text-xs mt-1">Real-time hazard models</p>
+      </div>
+      <div class="glass p-5 rounded-2xl border border-white/5 text-center">
+        <span class="block text-2xl mb-2">🗣️</span>
+        <h4 class="text-white font-bold text-sm">Voice Analysis</h4>
+        <p class="text-slate-400 text-xs mt-1">NLP trigger detection</p>
+      </div>
+      <div class="glass p-5 rounded-2xl border border-white/5 text-center">
+        <span class="block text-2xl mb-2">🧭</span>
+        <h4 class="text-white font-bold text-sm">Geo & GPS Systems</h4>
+        <p class="text-slate-400 text-xs mt-1">Live tracking networks</p>
+      </div>
+      <div class="glass p-5 rounded-2xl border border-white/5 text-center">
+        <span class="block text-2xl mb-2">🧬</span>
+        <h4 class="text-white font-bold text-sm">Smart Device Synced</h4>
+        <p class="text-slate-400 text-xs mt-1">Wearables & peer relays</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Posters Showcase -->
+  <section id="posters" class="relative z-10 py-20 px-6 md:px-12 max-w-7xl mx-auto border-t border-white/5">
+    <div class="text-center max-w-xl mx-auto mb-16">
+      <span class="text-xs font-bold uppercase tracking-wider text-purple-400">06 / Hackathon Winning Designs</span>
+      <h3 class="text-3xl md:text-4xl font-extrabold text-white mt-2">Winning Poster Artwork</h3>
+      <p class="text-slate-400 mt-3">The original graphic concepts that took 1st place in the hackathon event.</p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="glass p-4 rounded-3xl border border-white/5 flex flex-col">
+        <h4 class="text-white font-bold mb-3 flex justify-between items-center">
+          <span>Conceptual Poster (Landscape)</span>
+          <span class="text-xs font-mono text-purple-400">poster_landscape.jpg</span>
+        </h4>
+        <div class="rounded-2xl overflow-hidden border border-white/5 bg-purple-950/40">
+          <img src="assets/poster_landscape.jpg" alt="SheShield AI Landscape Poster" class="w-full h-auto hover:scale-105 transition-transform duration-500">
+        </div>
+      </div>
+      <div class="glass p-4 rounded-3xl border border-white/5 flex flex-col">
+        <h4 class="text-white font-bold mb-3 flex justify-between items-center">
+          <span>Conceptual Poster (Portrait)</span>
+          <span class="text-xs font-mono text-purple-400">poster_portrait.jpg</span>
+        </h4>
+        <div class="rounded-2xl overflow-hidden border border-white/5 bg-purple-950/40 max-h-[700px] flex justify-center">
+          <img src="assets/poster_portrait.jpg" alt="SheShield AI Portrait Poster" class="h-full w-auto hover:scale-105 transition-transform duration-500 object-contain">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SDGs Supported -->
+  <section id="sdgs" class="relative z-10 py-20 px-6 md:px-12 max-w-7xl mx-auto border-t border-white/5">
+    <div class="text-center max-w-xl mx-auto mb-16">
+      <span class="text-xs font-bold uppercase tracking-wider text-purple-400">07 / Global Goals Alignment</span>
+      <h3 class="text-3xl md:text-4xl font-extrabold text-white mt-2">UN SDGs Supported</h3>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div class="bg-[#2E7D32] p-4 rounded-xl text-center shadow-lg hover:-translate-y-1 transition-transform">
+        <span class="block text-xl font-bold text-white mb-1">Goal 3</span>
+        <p class="text-[10px] text-emerald-100 font-semibold leading-snug">Good Health & Well-being</p>
+      </div>
+      <div class="bg-[#D32F2F] p-4 rounded-xl text-center shadow-lg hover:-translate-y-1 transition-transform">
+        <span class="block text-xl font-bold text-white mb-1">Goal 5</span>
+        <p class="text-[10px] text-red-100 font-semibold leading-snug">Gender Equality</p>
+      </div>
+      <div class="bg-[#E64A19] p-4 rounded-xl text-center shadow-lg hover:-translate-y-1 transition-transform">
+        <span class="block text-xl font-bold text-white mb-1">Goal 9</span>
+        <p class="text-[10px] text-orange-100 font-semibold leading-snug">Industry & Innovation</p>
+      </div>
+      <div class="bg-[#F57C00] p-4 rounded-xl text-center shadow-lg hover:-translate-y-1 transition-transform">
+        <span class="block text-xl font-bold text-white mb-1">Goal 11</span>
+        <p class="text-[10px] text-yellow-100 font-semibold leading-snug">Sustainable Cities</p>
+      </div>
+      <div class="bg-[#0D47A1] p-4 rounded-xl text-center shadow-lg hover:-translate-y-1 transition-transform">
+        <span class="block text-xl font-bold text-white mb-1">Goal 16</span>
+        <p class="text-[10px] text-blue-100 font-semibold leading-snug">Peace & Justice</p>
+      </div>
+      <div class="bg-[#006064] p-4 rounded-xl text-center shadow-lg hover:-translate-y-1 transition-transform">
+        <span class="block text-xl font-bold text-white mb-1">Goal 17</span>
+        <p class="text-[10px] text-cyan-100 font-semibold leading-snug">Partnership for Goals</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 glass border-t border-white/5 py-12 px-6 md:px-12 text-center space-y-4">
+    <div class="max-w-2xl mx-auto space-y-3">
+      <blockquote class="text-xl italic text-slate-300 font-medium">"Safety is not a privilege, it is a right."</blockquote>
+      <p class="text-xs text-purple-400 font-mono uppercase tracking-wider">Predict. Prevent. Protect.</p>
+    </div>
+    <div class="text-xs text-slate-500 pt-6 border-t border-white/5 max-w-md mx-auto">
+      &copy; 2026 SheShield AI Project. All rights reserved. <br>
+      Created by <a href="https://github.com/Bhanu-teja-VCE" class="text-purple-400 hover:underline">Bhanu Teja</a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    const emergencyKeywords = ["help", "danger", "stop it", "police", "fire", "emergency", "save me", "please stop"];
+
+    function log(message, type = "info") {
+      const consoleLogs = document.getElementById("console-logs");
+      const div = document.createElement("div");
+      div.className = type === "error" ? "text-crimson font-bold" : type === "success" ? "text-emerald-500 font-semibold" : "text-purple-300";
+      div.innerHTML = `&gt; [${new Date().toLocaleTimeString()}] ${message}`;
+      consoleLogs.appendChild(div);
+      consoleLogs.scrollTop = consoleLogs.scrollHeight;
+    }
+
+    function clearConsole() {
+      document.getElementById("console-logs").innerHTML = `<div class="text-slate-500">&gt; Logs cleared. Ready...</div>`;
+    }
+
+    function analyzeVoiceStress() {
+      const input = document.getElementById("voice-input").value.trim().toLowerCase();
+      const output = document.getElementById("voice-output");
+
+      if (!input) {
+        log("Voice trigger input cannot be empty.", "error");
+        return;
+      }
+
+      output.classList.remove("hidden");
+      let matched = false;
+      for (let word of emergencyKeywords) {
+        if (input.includes(word)) {
+          matched = true;
+          break;
+        }
+      }
+
+      if (matched) {
+        output.className = "p-3.5 rounded-xl border border-crimson/30 bg-crimson/5 text-crimson";
+        output.innerHTML = `⚠️ DANGER DETECTED (Stress index: 92%)\nTrigger word matched: SOS alert broadcast queue started.`;
+        log(`Voice trigger analyzed: "${input}" → CRITICAL THREAT DETECTED.`, "error");
+        triggerEmergencySOS();
+      } else {
+        output.className = "p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-500";
+        output.innerHTML = `🟢 STATUS SECURE (Stress index: 12%)\nSpeech parameters categorized as normal conversational level.`;
+        log(`Voice trigger analyzed: "${input}" → Normal speech signature.`, "success");
+      }
+    }
+
+    function testRoute(routeName) {
+      const output = document.getElementById("route-output");
+      output.classList.remove("hidden");
+      log(`Scanning safety indexes for route: ${routeName}...`);
+
+      setTimeout(() => {
+        if (routeName.includes("Alleyway")) {
+          output.className = "p-4 rounded-xl border border-crimson/30 bg-crimson/5 text-crimson space-y-1";
+          output.innerHTML = `<strong>⚠️ HIGH HAZARD ALERT: ${routeName}</strong><br>
+                              - Low crowd density index<br>
+                              - Dark illumination parameters<br>
+                              - Recommendation: Reroute using Boulevard path.`;
+          log(`AI Navigation: Alert for ${routeName}. Recalculating path.`, "error");
+        } else {
+          output.className = "p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-500 space-y-1";
+          output.innerHTML = `<strong>🟢 SAFE PATH VERIFIED: ${routeName}</strong><br>
+                              - Optimal crowd activity logged<br>
+                              - High lighting index parameters<br>
+                              - Safe zone infrastructure verified.`;
+          log(`AI Navigation: Route ${routeName} verified clean.`, "success");
+        }
+      }, 500);
+    }
+
+    function triggerEmergencySOS() {
+      const phoneStatus = document.getElementById("phone-status");
+      phoneStatus.className = "text-xs text-crimson font-black text-center animate-pulse";
+      phoneStatus.innerText = "⚠️ SOS TRIGGERED — SENDING LOCATION";
+
+      log("SOS PANIC TRIGGER RECEIVED FROM USER INPUT.", "error");
+      log("Encrypting local payload telemetry...", "info");
+      log("Broadcasting peer mesh relay: Smartwatch alert dispatched.", "info");
+      log("Pinging nearby first-responders and ambulance queue...", "info");
+      log("Secure satellite network handshake completed.", "success");
+      log("POLICE COMMAND POST & FAMILY CONTACTS NOTIFIED.", "success");
+    }
+
+    function triggerMockSOS() {
+      log("Shield button pressed on device mockup.");
+      triggerEmergencySOS();
+    }
+  </script>
+</body>
+</html>
